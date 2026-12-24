@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 184" fill="none" role="img" aria-label="Mcoordinators logo mark">
+  <defs>
+    <linearGradient id="lmNavy" x1="20" y1="170" x2="190" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14406E"/>
+      <stop offset="1" stop-color="#081F38"/>
+    </linearGradient>
+    <linearGradient id="lmTeal" x1="40" y1="140" x2="185" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2FB7AA"/>
+      <stop offset="1" stop-color="#13685E"/>
+    </linearGradient>
+    <linearGradient id="lmBlue" x1="84" y1="124" x2="168" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2387C7"/>
+      <stop offset="1" stop-color="#0E5C92"/>
+    </linearGradient>
+    <linearGradient id="lmOrange" x1="70" y1="160" x2="202" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8D42"/>
+      <stop offset="1" stop-color="#EE5F14"/>
+    </linearGradient>
+    <marker id="lmArrowTeal" markerWidth="26" markerHeight="26" refX="22" refY="13" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 26 26">
+      <path d="M1 2 L25 13 L1 24 L7.5 13 Z" fill="#1E847F"/>
+    </marker>
+    <marker id="lmArrowOrange" markerWidth="30" markerHeight="30" refX="25" refY="15" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 30 30">
+      <path d="M1 2 L29 15 L1 28 L8.5 15 Z" fill="#F37021"/>
+    </marker>
+  </defs>
+
+  <!-- navy base swoosh with hooked tail -->
+  <path d="M24 140 C15 151 22 164 37 159 C70 150 99 131 127 109 C151 90 171 71 189 51" stroke="#FFFFFF" stroke-width="19" stroke-linecap="round"/>
+  <path d="M22 141 C13 147 7 157 7 169 C19 167 31 161 39 151 C30 153 24 149 22 141 Z" fill="#0D2C4D"/>
+  <path d="M24 140 C15 151 22 164 37 159 C70 150 99 131 127 109 C151 90 171 71 189 51" stroke="url(#lmNavy)" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- left teal figure forming the first M peak -->
+  <path d="M41 141 C36 92 46 61 63 61 C80 61 86 91 92 113" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+  <path d="M41 141 C36 92 46 61 63 61 C80 61 86 91 92 113" stroke="url(#lmTeal)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="61" cy="38" r="12.5" fill="url(#lmTeal)"/>
+
+  <!-- deep navy inner ribbon of left figure -->
+  <path d="M51 138 C47 103 55 79 65 79 C75 79 80 99 86 115" stroke="#0D2C4D" stroke-width="10.5" stroke-linecap="round"/>
+
+  <!-- middle blue figure -->
+  <path d="M85 123 C87 92 93 73 103 73 C113 73 117 92 121 107 C133 100 145 90 157 78" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+  <path d="M85 123 C87 92 93 73 103 73 C113 73 117 92 121 107 C133 100 145 90 157 78" stroke="url(#lmBlue)" stroke-width="14.5" stroke-linecap="round"/>
+  <circle cx="101" cy="55" r="9.5" fill="url(#lmBlue)"/>
+
+  <!-- right orange figure with descending M leg -->
+  <path d="M129 129 C129 92 135 65 149 65 C162 65 168 91 172 129 C174 147 178 160 184 171" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+  <path d="M129 129 C129 92 135 65 149 65 C162 65 168 91 172 129 C174 147 178 160 184 171" stroke="url(#lmOrange)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="147" cy="42" r="12" fill="url(#lmOrange)"/>
+
+  <!-- dual upward growth arrows -->
+  <path d="M63 143 L184 24" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round"/>
+  <path d="M63 143 L184 24" stroke="url(#lmTeal)" stroke-width="8.5" stroke-linecap="round" marker-end="url(#lmArrowTeal)"/>
+  <path d="M71 152 L201 36" stroke="#FFFFFF" stroke-width="16.5" stroke-linecap="round"/>
+  <path d="M71 152 L201 36" stroke="url(#lmOrange)" stroke-width="13" stroke-linecap="round" marker-end="url(#lmArrowOrange)"/>
+</svg>

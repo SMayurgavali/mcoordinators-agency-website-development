@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-navy-50: #eef4fb;
+  --color-navy-100: #d7e4f1;
+  --color-navy-200: #b0c9e3;
+  --color-navy-300: #7fa6d0;
+  --color-navy-400: #4d7fB4;
+  --color-navy-500: #2c5f96;
+  --color-navy-600: #1f4a7a;
+  --color-navy-700: #163a63;
+  --color-navy-800: #0d2c4d;
+  --color-navy-900: #0a2340;
+  --color-navy-950: #051426;
+
+  --color-teal-50: #ecf8f7;
+  --color-teal-100: #d0eeeb;
+  --color-teal-200: #a3ddd9;
+  --color-teal-300: #6cc6c1;
+  --color-teal-400: #3fa9a4;
+  --color-teal-500: #278d88;
+  --color-teal-600: #1e847f;
+  --color-teal-700: #176763;
+  --color-teal-800: #124f4c;
+  --color-teal-900: #0e3f3d;
+  --color-teal-950: #062726;
+
+  --color-orange-50: #fef4ec;
+  --color-orange-100: #fde4d1;
+  --color-orange-200: #fbc59e;
+  --color-orange-300: #f89e63;
+  --color-orange-400: #f5823d;
+  --color-orange-500: #f37021;
+  --color-orange-600: #e45a0c;
+  --color-orange-700: #bd440d;
+  --color-orange-800: #963713;
+  --color-orange-900: #792f13;
+  --color-orange-950: #411507;
+
+  --animate-float: float-y 6s ease-in-out infinite;
+  --animate-float-slow: float-y 8.5s ease-in-out infinite;
+  --animate-float-fast: float-y 4.6s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-down: fade-down 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.4s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+    70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.94) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    /* Clip horizontal overflow without creating a scroll container, so the
+       sticky navbar keeps working (overflow:hidden on body breaks sticky). */
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-white font-sans text-[15.5px] leading-relaxed text-navy-800 antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  /* Prevent grid/flex content (long strings, intrinsic media sizes) from
+     blowing out responsive tracks on small screens. */
+  .grid > * {
+    min-width: 0;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display text-navy-900;
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: #f37021;
+    color: #fff;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eef4fb;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #b0c9e3;
+    border-radius: 999px;
+    border: 2px solid #eef4fb;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #7fa6d0;
+  }
+  :focus-visible {
+    outline: 3px solid rgba(30, 132, 127, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold leading-none transition-all duration-300 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+  .btn-primary {
+    @apply btn bg-orange-500 text-white shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-xl hover:shadow-orange-500/35 active:translate-y-0;
+  }
+  .btn-teal {
+    @apply btn bg-teal-600 text-white shadow-lg shadow-teal-600/25 hover:-translate-y-0.5 hover:bg-teal-700 hover:shadow-xl hover:shadow-teal-600/30;
+  }
+  .btn-outline {
+    @apply btn border-2 border-navy-800/15 bg-white/70 text-navy-900 backdrop-blur hover:-translate-y-0.5 hover:border-navy-800 hover:bg-navy-800 hover:text-white;
+  }
+  .btn-light {
+    @apply btn border-2 border-white/30 bg-white/10 text-white backdrop-blur hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-navy-900;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-600/20 bg-teal-50 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-700;
+  }
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-200 backdrop-blur;
+  }
+  .card {
+    @apply rounded-3xl border border-navy-100 bg-white shadow-[0_1px_2px_rgba(13,44,77,0.05),0_18px_44px_-22px_rgba(13,44,77,0.22)];
+  }
+  .input {
+    @apply w-full rounded-xl border border-navy-200 bg-white px-4 py-3 text-[15px] text-navy-900 transition-all duration-200 placeholder:text-navy-400/70 hover:border-navy-300 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-600/10;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-navy-800;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-teal-700 via-teal-500 to-orange-500 bg-clip-text text-transparent;
+  }
+  .section-pad {
+    @apply py-20 md:py-28;
+  }
+  .icon-tile {
+    @apply inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-600/10 transition-all duration-300;
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 30px));
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Decorative backgrounds */
+.bg-grid-light {
+  background-image:
+    linear-gradient(rgba(13, 44, 77, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 44, 77, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.bg-grid-dark {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+.bg-dots {
+  background-image: radial-gradient(rgba(13, 44, 77, 0.16) 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Headless / automated capture: show all content immediately and freeze motion. */
+.no-motion {
+  scroll-behavior: auto !important;
+}
+.no-motion .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+.no-motion *,
+.no-motion *::before,
+.no-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Fallback for older Safari / browsers without overflow: clip. */
+@supports not (overflow: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
